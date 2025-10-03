@@ -1,0 +1,281 @@
+/* ===============================
+   CARE Hospital Admin Theme
+   Colors: Blue & White
+   =============================== */
+
+:root {
+  --blue-dark: #1e40af;
+  --blue: #2563eb;
+  --blue-light: #eff6ff;
+  --white: #ffffff;
+  --gray-light: #f1f5f9;
+  --gray-border: #cbd5e1;
+  --gray-text: #475569;
+  --green: #16a34a;
+  --red: #dc2626;
+  --yellow: #ca8a04;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+/* dashboard */
+.btn-dashboard {
+    background: linear-gradient(135deg, #1e90ff, #3cb0fd); /* soft blue gradient */
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.btn-dashboard:hover {
+    background: linear-gradient(135deg, #3cb0fd, #1e90ff);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--gray-light);
+  color: #0f172a;
+}
+
+/* Layout */
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+.sidebar {
+  width: 240px;
+  background: var(--blue-dark);
+  color: var(--white);
+  padding: 16px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s ease;
+  overflow-x: hidden;
+}
+.sidebar.collapsed {
+  width: 80px;
+}
+
+/* Brand */
+.sidebar .brand {
+  font-weight: bold;
+  font-size: 18px;
+  margin-bottom: 24px;
+  text-align: center;
+  transition: opacity 0.3s ease;
+}
+.sidebar.collapsed .brand span {
+  display: none;
+}
+
+/* Toggle Button */
+.sidebar .toggle-btn {
+  position: absolute;
+  top: 10px;
+  right: -1px;
+  z-index: 1000;
+  border-radius: 50%;
+  padding: 6px 10px;
+  background-color: var(--blue);
+  color: var(--white);
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.sidebar .toggle-btn:hover {
+  transform: rotate(90deg);
+}
+
+/* Navigation */
+.sidebar .nav {
+  flex: 1;
+}
+.sidebar .nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--white);
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+.sidebar .nav a:hover {
+  background: var(--blue);
+  transform: translateX(5px);
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+}
+.sidebar .nav a.active {
+  background: var(--blue);
+  border-left: 4px solid var(--yellow);
+}
+.sidebar.collapsed .nav a span {
+  display: none;
+}
+
+/* Main Content */
+.content {
+  flex: 1;
+  margin-left: 240px;
+  transition: margin-left 0.3s ease;
+}
+.sidebar.collapsed ~ .content {
+  margin-left: 80px;
+}
+
+/* Topbar */
+.topbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-border);
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.page-title {
+  font-size: 18px;
+  font-weight: bold;
+}
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.icon-btn {
+  position: relative;
+  font-size: 20px;
+  text-decoration: none;
+  color: var(--gray-text);
+  transition: color 0.2s;
+}
+.icon-btn:hover {
+  color: var(--blue);
+}
+.badge {
+  position: absolute;
+  top: -5px;
+  right: -8px;
+  background: var(--red);
+  color: white;
+  font-size: 10px;
+  padding: 2px 5px;
+  border-radius: 50%;
+}
+
+/* Cards & Grid */
+.container {
+  padding: 20px;
+}
+.card {
+  background: var(--white);
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+  transition: transform 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+}
+.grid {
+  display: grid;
+  gap: 16px;
+}
+.grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+@media (max-width: 900px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tables */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  border: 1px solid var(--gray-border);
+}
+.table th, .table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--gray-border);
+  text-align: left;
+}
+.table th {
+  background: var(--blue-light);
+  color: var(--blue-dark);
+  font-weight: bold;
+}
+.table tr:hover {
+  background: var(--gray-light);
+}
+
+/* Forms */
+.form .row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.form .col {
+  flex: 1;
+}
+label {
+  font-size: 13px;
+  color: var(--gray-text);
+  margin-bottom: 6px;
+  display: block;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--gray-border);
+  border-radius: 6px;
+  background: var(--white);
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+}
+.btn.primary { background: var(--blue); color: var(--white); }
+.btn.success { background: var(--green); color: var(--white); }
+.btn.danger  { background: var(--red); color: var(--white); }
+.btn.warn    { background: var(--yellow); color: var(--white); }
+.btn.ghost   { background: var(--white); border: 1px solid var(--gray-border); }
+
+/* Footer */
+.footer {
+  padding: 12px 20px;
+  font-size: 13px;
+  color: var(--gray-text);
+  border-top: 1px solid var(--gray-border);
+  background: var(--white);
+  text-align: center;
+}
